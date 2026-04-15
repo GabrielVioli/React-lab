@@ -1,8 +1,26 @@
-# React + Vite
+# React Lab
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto pessoal para **aprender e praticar React**.  
+Nada aqui é “produto final” — é um laboratório para testar ideias, componentes e padrões.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React + Vite
+- Tailwind CSS
+
+## Como rodar
+
+Pré-requisitos: Node.js (recomendado: versão LTS).
+
+```bash
+npm install
+npm run dev
+```
+
+Depois acesse a URL que o Vite mostrar no terminal (normalmente `http://localhost:5173`).
+
+## Objetivo
+
+- Consolidar fundamentos de React (componentes, props, state, hooks)
+- Praticar UI com Tailwind
+- Evoluir o projeto aos poucos conforme eu estudo
