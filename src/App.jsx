@@ -1,39 +1,11 @@
-import Tasks from "./components/Tasks.jsx";
 import AddTasks from "./components/AddTasks.jsx";
-import {useState} from "react";
+import { useState } from "react";
+import Tasks from "./components/Tasks.jsx";
+import initialTasks from "./tasks.json";
+import {v4} from "uuid";
 
-function App()  {
-    const [tasks, setTasks] = useState([{
-        id: 1,
-        title: "Estudar",
-        description: "estudar programacao",
-        isComplete: false
-    },
-    {
-        id: 2,
-        title: "Treinar",
-        description: "30 min de caminhada",
-        isComplete: false,
-    },
-    {
-        id: 3,
-        title: "Organizar",
-        description: "revisar tarefas da semana",
-        isComplete: true,
-    },
-    {
-        id: 4,
-        title: "Ler",
-        description: "ler 10 páginas",
-        isComplete: false,
-    },
-    {
-        id: 5,
-        title: "Projetinho",
-        description: "melhorar o gerenciador de tarefas",
-        isComplete: false,
-    },
-    ])
+function App() {
+    const [tasks, setTasks] = useState(initialTasks);
 
     function onTaskClick(taskId) {
         const newTasks = tasks.map((task) => {
@@ -43,22 +15,50 @@ function App()  {
                     isComplete: !task.isComplete,
                 };
             }
-
             return task;
         });
 
         setTasks(newTasks);
     }
 
-    return (
-        <div className="w-screen h-screen bg-slate-500 flex justify-center p-6">
-            <div className="w-[500px] ">
-                <h1 className="text-3xl text-slate-100 font-bold text-center">Gerenciador de Tarefas</h1>
-                <Tasks tasks = {tasks} onTaskClick={onTaskClick} />
+    function onDeleteClick(taskId) {
+        const newTasks = tasks.filter((task) => task.id !== taskId);
+        setTasks(newTasks);
+    }
 
+    function onAddTaskSubmit(title, description) {
+        if (tasks.some(task => task.title === title)) {
+            alert("Ja existe uma tarefa com esse nome");
+            return;
+        }
+
+        const newTask = {
+            id: v4(),
+            title,
+            description,
+            isComplete: false
+        };
+
+        setTasks([...tasks, newTask]);
+    }
+
+    return (
+        <div className="w-full min-h-screen bg-slate-500 flex justify-center p-6">
+            <div className="w-[500px]">
+                <h1 className="text-3xl text-slate-100 font-bold text-center">
+                    Gerenciador de Tarefas
+                </h1>
+
+                <AddTasks onAddTaskSubmit={onAddTaskSubmit} />
+
+                <Tasks
+                    tasks={tasks}
+                    onTaskClick={onTaskClick}
+                    onDeleteClick={onDeleteClick}
+                />
             </div>
         </div>
-    )
+    );
 }
 
-export default App
+export default App;
